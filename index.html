@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment zann</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("https://files.catbox.moe/qm2yoj.jpg") no-repeat center center fixed;
+      background-size: cover;
+      text-align: center;
+      padding: 40px;
+      min-height: 100vh;
+      position: relative;
+    }
+    h1 {
+      font-family: 'Share Tech Mono', monospace;
+      color: #fff;
+      font-size: 32px;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+    }
+    .header-img {
+      width: 150px; /* ukuran sedang */
+      height: auto;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+    .payment-box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      display: inline-block;
+      margin: 15px;
+      min-width: 250px;
+      transition: transform 0.2s ease;
+    }
+    .payment-box:hover {
+      transform: translateY(-5px);
+    }
+    .logo {
+      height: 40px;
+      margin-bottom: 10px;
+    }
+    .label {
+      font-weight: bold;
+      color: #333;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+    .number {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 22px;
+      color: #111;
+      margin: 10px 0;
+    }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      border: none;
+      color: white;
+      font-family: 'Share Tech Mono', monospace;
+      transition: background 0.3s ease;
+    }
+    .btn-dana { background: #28a745; }
+    .btn-dana:hover { background: #218838; }
+    .btn-gopay { background: #007bff; }
+    .btn-gopay:hover { background: #0069d9; }
+    .qris-img {
+      width: 200px;
+      height: auto;
+      margin: 15px 0;
+      border-radius: 8px;
+    }
+    /* copyright */
+    .copyright {
+      position: absolute;
+      bottom: 15px;
+      left: 20px;
+      font-size: 14px;
+      color: white;
+      font-family: 'Share Tech Mono', monospace;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<body>
+  <h1>Payment zann</h1>
+
+  <!-- Foto tambahan di bawah judul -->
+  <img src="https://files.catbox.moe/6olpni.jpg" alt="Foto zann" class="header-img">
+
+  <!-- Dana -->
+  <div class="payment-box">
+    <img src="https://files.catbox.moe/v3wdtm.jpg" class="logo" alt="Dana">
+    <div class="label">Dana</div>
+    <div class="number" id="dana">0859106955726</div>
+    <button class="btn btn-dana" onclick="copyDana()">Salin Nomor Dana</button>
+  </div>
+
+  <!-- Gopay -->
+  <div class="payment-box">
+    <img src="https://files.catbox.moe/xgdemr.jpg" class="logo" alt="Gopay">
+    <div class="label">Gopay</div>
+    <div class="number" id="gopay">0859106955726</div>
+    <button class="btn btn-gopay" onclick="copyGopay()">Salin Nomor Gopay</button>
+  </div>
+
+  <!-- QRIS -->
+  <div class="payment-box">
+    <img src="https://files.catbox.moe/mo69ri.jpg" class="logo" alt="QRIS">
+    <div class="label">QRIS Payment</div>
+    <img src="https://files.catbox.moe/mo69ri.jpg" alt="QRIS Code" class="qris-img">
+    <div style="font-size: 14px; color: #555;">Scan untuk membayar</div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="copyright">© zann</div>
+
+  <script>
+    function copyDana() {
+      var text = document.getElementById("dana").innerText;
+      navigator.clipboard.writeText(text);
+      alert("Dana berhasil dicopy: " + text);
+    }
+    function copyGopay() {
+      var text = document.getElementById("gopay").innerText;
+      navigator.clipboard.writeText(text);
+      alert("Gopay berhasil dicopy: " + text);
+    }
+  </script>
+</body>
+</html>
